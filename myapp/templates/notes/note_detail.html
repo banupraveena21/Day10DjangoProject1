@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.title }} | Notes{% endblock %}
+
+{% block content %}
+    <h2>{{ object.title }}</h2>
+    <p>{{ object.content }}</p>
+    <p><small>Owner: {{ object.owner }}</small></p>
+
+    {% if user == object.owner %}
+        <a href="{% url 'note-update' object.pk %}" class="btn btn-warning btn-sm">Edit</a>
+        <a href="{% url 'note-delete' object.pk %}" class="btn btn-danger btn-sm">Delete</a>
+    {% endif %}
+    <br><br>
+    <a href="{% url 'note-list' %}">← Back to Notes</a>
+{% endblock %}

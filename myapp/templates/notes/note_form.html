@@ -1,0 +1,14 @@
+
+{% extends 'base.html' %}
+
+{% block title %}{{ view.object.title|default:"New Note" }} | Notes{% endblock %}
+
+{% block content %}
+    <h2>{{ view.object.title|default:"Create New Note" }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success" type="submit">Save</button>
+        <a href="{% url 'note-list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+{% endblock %}
